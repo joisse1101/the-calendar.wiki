@@ -1,0 +1,47 @@
+# Calendar server
+
+The calendar server stores events in one SQLite file and offers them to the web screens as a JSON API. It can also serve the built web page itself. Everybody who can reach it can read and change every event, because the calendar has no sign-in. This page says what the server does and how to run and test it.
+
+| I want to | Do this |
+| --- | --- |
+| Start the server and the web dev server together | Run `npm run dev` from the repo root |
+| Build every package | Run `npm run build` |
+| Run all tests | Run `npm test` |
+| Run the tests of one file | Run `npm test -- server/src/events.test.ts` |
+| Run one test by name | Run `npm test -- server/src/events.test.ts -t "stale"` |
+| Run the built app without the Vite dev server | Run `npm run build`, then start the server with `WEB_DIR`, see [Serve the built page](#serve-the-built-page) |
+| Look up an endpoint, a field or an error code | Read the [reference](calendar-server-reference) |
+| Change the port or the database file | Set `PORT` or `DATABASE_FILE`, see the [reference](calendar-server-reference#environment-variables) |
+| Understand why it is built this way | Read the [design](calendar-server-design) |
+
+## What the server does
+
+The server lets a client list the events that overlap a date range, read one event, add one, edit one and delete one. It also keeps a change log: each add, edit and delete writes one row that says who did it, what happened and to which event. The log row is written in the same database transaction as the change, so an event never changes without its log row.
+
+Two people may edit the same event at once. Each event carries a `version` number that goes up by one with every edit. An edit or delete must name the version the client last saw, and when that is not the current version the server answers 409 with the current event instead of overwriting it. The server never applies last-write-wins, which means the later save simply replacing the earlier one.
+
+The server also limits each client address to 120 requests per 60 seconds, so one visitor cannot flood the calendar. The [reference](calendar-server-reference#rate-limit) has the details.
+
+## Run it
+
+Install once with `npm install` from the repo root, which installs all three packages (`shared`, `server` and `web`) through npm workspaces. Then run `npm run dev`. The server listens on port 3000 and the Vite dev server forwards its `/api` requests to it.
+
+The database file is created on the first start, together with its folder. Without `DATABASE_FILE` it is `data/calendar.db` under the folder you started the server from. <!-- docs-check: ignore -->
+
+## Serve the built page
+
+An installed calendar needs no development tools, because one server delivers both the page and the API on the same port. Build every package with `npm run build`, then start the server from the repo root with `WEB_DIR` naming the built page. In a POSIX shell:
+
+```sh
+WEB_DIR=web/dist node server/dist/index.js
+```
+
+Open `http://localhost:3000`. The server refuses to start when the folder holds no `index.html`. Without `WEB_DIR` it serves only the API, and `/` answers 404. The [reference](calendar-server-reference#page-files) says which address gets which answer.
+
+## Test it
+
+`npm test` runs Vitest once over all packages. It needs the `shared` package built first, so on a fresh checkout run `npm run build` once. The server tests use an in-memory database, and most call the app without opening a port. The tests of the page files write a mock web folder under `.scratch/` and remove it afterwards, and a few of them open a local port. Rate-limit tests use a fake clock.
+
+## Checked and unchecked
+
+Checked against the code: the commands in the table, the defaults and the behavior described above. Serving the built page was run on Windows, where `/` and `/changes` showed the calendar and adding an event worked. Unchecked: serving the built page on Linux was not tried. Unchecked: running `npm run dev` end to end on a fresh machine was not repeated while writing this page.
