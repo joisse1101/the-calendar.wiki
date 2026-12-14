@@ -16,6 +16,7 @@
 - [Responsive layout design](responsive-layout-design)
 - [Deployment on a Raspberry Pi](deployment-overview)
 - [Adding an admin](deployment-adding-an-admin)
+- [Fixing a stopped upgrade](deployment-fixing-a-stopped-upgrade)
 - [Deployment design](deployment-design)
 
 <!-- Edited by hand: list pages here in reading order, one link each. Home.md may be linked once, at the top. -->
