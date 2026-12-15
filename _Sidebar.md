@@ -6,6 +6,8 @@
 - [Calendar server design](calendar-server-design)
 - [Device access overview](device-access-overview)
 - [Device access design](device-access-design)
+- [Settings overview](settings-overview)
+- [Settings design](settings-design)
 - [UI design overview](ui-design-overview)
 - [UI design](ui-design-design)
 - [Calendar views overview](calendar-views-overview)

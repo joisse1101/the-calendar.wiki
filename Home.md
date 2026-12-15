@@ -8,7 +8,8 @@ Welcome. This wiki holds the docs for this project, one page per topic.
 
 - [Calendar server overview](calendar-server-overview): what the server does and how to run and test it
 - [Device access overview](device-access-overview): the code screen, registered and blocked devices and the name on a device
-- [UI design overview](ui-design-overview): the components, the theme toggle, the design system tokens and how to change one
+- [Settings overview](settings-overview): where to find Settings, changing your name and colour, the admin menu and dark mode
+- [UI design overview](ui-design-overview): the components, the theme switch, the design system tokens and how to change one
 - [Calendar views overview](calendar-views-overview): the month, week and day views, and adding, editing and deleting events
 - [Change log overview](change-log-overview): the name changes are saved under, the Recent changes panel and seeing what changed
 - [Responsive layout overview](responsive-layout-overview): the phone, tablet and desktop widths, the two routes and what shows where
@@ -20,6 +21,7 @@ Welcome. This wiki holds the docs for this project, one page per topic.
 
 - [Calendar server reference](calendar-server-reference): endpoints, fields, error codes, rate limit and environment variables
 - [Calendar server design](calendar-server-design): libraries, layout, schema, stale-version rule and rate limit, with the reasons
+- [Settings design](settings-design): replacing the session from the answer, colour as a class and token, the route, dialog and screen, and the phone admin gap, with the reasons
 - [UI design](ui-design-design): token naming, theme approach, contrast rule and tap size, with the reasons
 - [Calendar views design](calendar-views-design): the shared events hook, grid and list choices, status handling and the editor name source, with the reasons
 - [Change log design](change-log-design): where the editor name comes from, stored log parts, refresh and list, with the reasons
